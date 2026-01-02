@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MentalCare | SDG 3</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            background-color: #f2f6fb;
+            color: #333;
+        }
+
+        header {
+            background: linear-gradient(90deg, #4a90e2, #5bc0be);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        nav {
+            background-color: white;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            padding: 15px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #4a90e2;
+            font-weight: 500;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .card {
+            background-color: white;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        h2 {
+            color: #4a90e2;
+        }
+
+        .mood-buttons button {
+            margin: 8px;
+            padding: 10px 18px;
+            border-radius: 20px;
+            border: none;
+            cursor: pointer;
+            background-color: #e3f2fd;
+            font-size: 14px;
+        }
+
+        .mood-buttons button:hover {
+            background-color: #bbdefb;
+        }
+
+        .feedback {
+            margin-top: 10px;
+            font-weight: 500;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .btn {
+            margin-top: 15px;
+            padding: 10px 20px;
+            border-radius: 20px;
+            border: none;
+            background-color: #4a90e2;
+            color: white;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #2c6bb2;
+        }
+
+        .emergency {
+            background-color: #fff0f0;
+            border-left: 6px solid #e53935;
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            background-color: #eaeaea;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>MentalCare</h1>
+    <p>Mental Wellness Tracking & Counseling Platform (SDG 3)</p>
+</header>
+
+<nav>
+    <a href="#mood">Mood Tracker</a>
+    <a href="#tips">Daily Tips</a>
+    <a href="#chat">Counselor Chat</a>
+    <a href="#emergency">Emergency Help</a>
+</nav>
+
+<div class="container">
+
+    <!-- Mood Tracker -->
+    <div class="card" id="mood">
+        <h2>🧠 Mood Tracker</h2>
+        <p>Select your current mood:</p>
+        <div class="mood-buttons">
+            <button onclick="setMood('Happy 😊')">😊 Happy</button>
+            <button onclick="setMood('Neutral 😐')">😐 Neutral</button>
+            <button onclick="setMood('Stressed 😟')">😟 Stressed</button>
+            <button onclick="setMood('Sad 😢')">😢 Sad</button>
+        </div>
+        <div class="feedback" id="moodResult"></div>
+    </div>
+
+    <!-- Daily Tips -->
+    <div class="card" id="tips">
+        <h2>🌱 Daily Mental Health Tips</h2>
+        <p id="tipText">Click the button to receive a wellness tip.</p>
+        <button class="btn" onclick="showTip()">Show Tip</button>
+    </div>
+
+    <!-- Counselor Chat -->
+    <div class="card" id="chat">
+        <h2>💬 Counselor Chat</h2>
+        <textarea id="message" rows="4" placeholder="Type your message here..."></textarea>
+        <button class="btn" onclick="sendMessage()">Send Message</button>
+    </div>
+
+    <!-- Emergency Help -->
+    <div class="card emergency" id="emergency">
+        <h2>🚨 Emergency Help</h2>
+        <p>24/7 Mental Health Helpline</p>
+        <p><strong>1800-599-0019</strong></p>
+        <button class="btn" onclick="emergencyCall()">Call Now</button>
+    </div>
+
+</div>
+
+<footer>
+    © 2026 MentalCare | Supporting SDG 3 – Good Health & Well-being
+</footer>
+
+<script>
+    function setMood(mood) {
+        document.getElementById("moodResult").innerText =
+            "You are feeling " + mood + ". Thank you for sharing.";
+    }
+
+    function showTip() {
+        const tips = [
+            "Take deep breaths for 2 minutes.",
+            "Drink water and take a short break.",
+            "Talk to someone you trust.",
+            "Write down three positive thoughts.",
+            "Get enough sleep and rest."
+        ];
+        const randomTip = tips[Math.floor(Math.random() * tips.length)];
+        document.getElementById("tipText").innerText = randomTip;
+    }
+
+    function sendMessage() {
+        const msg = document.getElementById("message").value;
+        if (msg.trim() === "") {
+            alert("Please enter a message.");
+        } else {
+            alert("Your message has been sent to the counselor.");
+            document.getElementById("message").value = "";
+        }
+    }
+
+    function emergencyCall() {
+        alert("Connecting to emergency helpline...");
+    }
+</script>
+
+</body>
+</html>
